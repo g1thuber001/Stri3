@@ -1,0 +1,17 @@
+直接运行# run_static_or_dynamic_input.py
+会要求输入材料属性等
+注意：边界条件需要提前在run_static_or_dynamic_input.py中设置哪些结点固定哪些自由度
+
+需要准备的文件：
+网格文件 mesh_file [final_yz_node.inp]
+载荷文件 load_file（.mtx）[final_yz_node_LOAD1.mtx]
+
+动力学需要额外准备：
+幅值表Excel文件 amp_xlsx_file [工作簿.xlsx] 定义每个时刻的载荷幅值大小
+
+注意：动力学输出间隔适当长一些，避免爆内存
+
+静力学后处理：
+post_to_vtk.py，输入inp文件和结点位移文件即可
+动力学后处理：
+post_dyn_to_vtk.py，输入index.csv文件即可（通过动力学求解自动生成的）
